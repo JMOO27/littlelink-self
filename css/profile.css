@@ -1,0 +1,150 @@
+/* Personal profile additions to LittleLink's base styles. */
+.profile {
+  --certification-muted: #4b5563;
+  --certified-text: #166534;
+  --certified-background: #dcfce7;
+  --in-progress-text: #854d0e;
+  --in-progress-background: #fef3c7;
+  --in-progress-badge-invert: 0;
+}
+
+.profile .profile-subtitle {
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+.profile-interests {
+  display: block;
+  margin-top: var(--spacing-xs);
+  color: var(--certification-muted);
+}
+
+.profile .certifications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-s);
+  max-width: 26rem;
+  margin: var(--spacing-l) auto;
+  text-align: center;
+}
+
+.certification {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 1.25rem 0.75rem;
+}
+
+.certification-badge {
+  width: 9rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: var(--spacing-s);
+}
+
+.certification-badge--in-progress {
+  filter: grayscale(100%) invert(var(--in-progress-badge-invert));
+  opacity: 0.55;
+}
+
+.certification h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8em;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.profile .certification-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 0 0.625rem;
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.certification-status::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.certification-status--certified {
+  color: var(--certified-text);
+  background-color: var(--certified-background);
+}
+
+.certification-status--in-progress {
+  color: var(--in-progress-text);
+  background-color: var(--in-progress-background);
+}
+
+.profile .certification-date {
+  margin: 0;
+  color: var(--certification-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.credential-link {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  text-underline-offset: 0.2em;
+}
+
+.profile-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+
+.profile-links .button {
+  max-width: 100%;
+  margin-bottom: 0;
+}
+
+:root.theme-dark .profile {
+  --certification-muted: #cbd5e1;
+  --certified-text: #bbf7d0;
+  --certified-background: #14532d;
+  --in-progress-text: #fde68a;
+  --in-progress-background: #713f12;
+  --in-progress-badge-invert: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.theme-auto .profile {
+    --certification-muted: #cbd5e1;
+    --certified-text: #bbf7d0;
+    --certified-background: #14532d;
+    --in-progress-text: #fde68a;
+    --in-progress-background: #713f12;
+    --in-progress-badge-invert: 1;
+  }
+}
+
+@media (max-width: 24rem) {
+  .profile .certifications {
+    gap: 0.75rem;
+  }
+
+  .certification {
+    padding: 1rem 0.5rem;
+  }
+
+  .certification-badge {
+    width: 7rem;
+  }
+}
