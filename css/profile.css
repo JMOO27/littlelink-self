@@ -13,18 +13,14 @@
   font-size: 1rem;
 }
 
-.profile-interests {
-  display: block;
-  margin-top: var(--spacing-xs);
-  color: var(--certification-muted);
-}
-
 .profile .certifications {
+  --certification-scale: 0.9375;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-s);
-  max-width: 26rem;
-  margin: var(--spacing-l) auto;
+  gap: calc(var(--spacing-s) * var(--certification-scale));
+  width: calc(100% * var(--certification-scale));
+  max-width: calc(26rem * var(--certification-scale));
+  margin: calc(var(--spacing-l) * var(--certification-scale)) auto;
   text-align: center;
 }
 
@@ -33,15 +29,15 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: 1.25rem 0.75rem;
+  padding: calc(1.25rem * var(--certification-scale)) calc(0.75rem * var(--certification-scale));
 }
 
 .certification-badge {
-  width: 9rem;
+  width: calc(9rem * var(--certification-scale));
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
-  margin-bottom: var(--spacing-s);
+  margin-bottom: calc(var(--spacing-s) * var(--certification-scale));
 }
 
 .certification-badge--in-progress {
@@ -54,30 +50,39 @@
   align-items: center;
   justify-content: center;
   min-height: 2.8em;
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
+  margin: 0 0 calc(0.75rem * var(--certification-scale));
+  font-size: calc(1rem * var(--certification-scale));
   line-height: 1.4;
 }
 
 .profile .certification-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  margin: 0 0 0.625rem;
-  padding: 0.2rem 0.625rem;
+  gap: calc(0.375rem * var(--certification-scale));
+  max-width: 100%;
+  margin: 0;
+  padding: calc(0.2rem * var(--certification-scale)) calc(0.625rem * var(--certification-scale));
   border-radius: 999px;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--certification-scale));
   font-weight: 700;
   line-height: 1.5;
 }
 
 .certification-status::before {
   content: "";
-  width: 0.375rem;
-  height: 0.375rem;
+  width: calc(0.375rem * var(--certification-scale));
+  height: calc(0.375rem * var(--certification-scale));
   flex-shrink: 0;
   border-radius: 50%;
   background-color: currentColor;
+}
+
+.certification-status > span {
+  min-width: 0;
+}
+
+.certification-status time {
+  white-space: nowrap;
 }
 
 .certification-status--certified {
@@ -91,15 +96,15 @@
 }
 
 .profile .certification-date {
-  margin: 0;
+  margin: calc(0.5rem * var(--certification-scale)) 0 0;
   color: var(--certification-muted);
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--certification-scale));
   line-height: 1.5;
 }
 
 .credential-link {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
+  margin-top: calc(0.5rem * var(--certification-scale));
+  font-size: calc(0.875rem * var(--certification-scale));
   text-underline-offset: 0.2em;
 }
 
@@ -137,14 +142,14 @@
 
 @media (max-width: 24rem) {
   .profile .certifications {
-    gap: 0.75rem;
+    gap: calc(0.75rem * var(--certification-scale));
   }
 
   .certification {
-    padding: 1rem 0.5rem;
+    padding: calc(1rem * var(--certification-scale)) calc(0.5rem * var(--certification-scale));
   }
 
   .certification-badge {
-    width: 7rem;
+    width: calc(7rem * var(--certification-scale));
   }
 }
