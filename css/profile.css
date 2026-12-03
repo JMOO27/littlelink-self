@@ -8,6 +8,16 @@
   --in-progress-badge-invert: 0;
 }
 
+:root {
+  --spacing-xs: 0.005rem
+}
+
+.profile-logo {
+  margin-bottom: var(--spacing-1);
+  background-color: #121212;
+  object-fit: contain;
+}
+
 .profile .profile-subtitle {
   margin: 0 auto;
   font-size: 1rem;
@@ -20,7 +30,7 @@
   gap: calc(var(--spacing-s) * var(--certification-scale));
   width: calc(100% * var(--certification-scale));
   max-width: calc(26rem * var(--certification-scale));
-  margin: calc(var(--spacing-l) * var(--certification-scale)) auto;
+  margin: calc(var(--spacing-s) * var(--certification-scale)) auto calc(var(--spacing-l) * var(--certification-scale));
   text-align: center;
 }
 
